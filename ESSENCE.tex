@@ -1,24 +1,20 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=2.2cm]{geometry}\usepackage{enumitem}
 \newcommand{\code}[1]{\texttt{#1}}
-\title{src\_EnglishAnimations --- what is essential}\author{Minervarr}\date{2026-12-26}
+\title{src\_EnglishAnimations --- ESSENCE}\author{Minervarr}\date{2026-12-26}
 \begin{document}\maketitle
-\section{What the repository contains}
-\begin{itemize}[nosep]
-\item \code{educationEnglish/scenes/fibonacci.py} (88 lines, Python): the Manim scenes \code{FibonacciSpiral} (parametrized golden spiral: squares, arcs, a following camera, the ratio $F(n+1)/F(n)$ converging to $\varphi$) and the variant \code{FibonacciShort}.
-\item \code{educationEnglish/pyproject.toml}, \code{.python-version}, \code{uv.lock}: the single dependency of that code (\code{manim>=0.22.1}, Python 3.12) and its lock. The lock stays because it pins exactly the dependencies of the kept scene code.
-\item \code{LICENSE} (AGPL-3.0), \code{.gitignore}.
-\end{itemize}
+\section*{What is essential}
+Nothing, for now. This repository holds no code: only \code{LICENSE}, \code{.gitignore} and this file, so that the three-sibling layout stays complete (same situation as \code{src\_AurPackages}).
 
-\section{Decision: the scene sources are the product}
-This project is not an engine or a protocol: the product is the content, educational animations that are rendered into videos. The scene files are that content, written as code, and nothing in them is a reusable library for another application. Per the philosophy ``essential'' is what another project needs to embed; here that is the scenes plus the dependency declaration needed to run them. Emptying \code{src\_} would be destructive and would remove the product itself, so the scenes stay and this file records the boundary.
+\section*{Decision (2026-12-26): the Python scene is a developer tool, not essential code}
+The only code the project ever had was one Python file (88 lines), the Manim scene \code{FibonacciSpiral} / \code{FibonacciShort}, plus its dependency declaration (\code{pyproject.toml}, \code{uv.lock}, \code{.python-version}). It draws an animated golden spiral: Fibonacci squares, quarter-circle arcs, a following camera and the ratio $F(n+1)/F(n)\to\varphi$. It is content for an offline video renderer (Manim) and nothing in it is a library that another application embeds; it has no consumer and no public application. Python is not allowed in an essential repo and the scene cannot become C++ without leaving Manim, so a port to C++ with an oracle test would have no product to serve. It was therefore treated as a generator for developers and moved, not ported.
 
-\section{What was moved out}
-\code{render.sh} (parallel \code{uv run manim} helper, a build/run script) moved to \code{test\_EnglishAnimations/render/render.sh}; it now changes into this repository's \code{educationEnglish} project by itself. Documentation (README, manual, setup card) is in \code{doc\_EnglishAnimations}. Tests are in \code{test\_EnglishAnimations}. Rendered output (\code{media/}, \code{renders/}), \code{.venv/} and caches are ignored and never versioned.
+\section*{Where the content went (nothing deleted)}
+The whole Manim project folder \code{educationEnglish/} (scene, \code{pyproject.toml}, \code{uv.lock}, \code{.python-version}, \code{.gitignore}) moved to \code{test\_EnglishAnimations/educationEnglish/}; \code{render.sh} was already in \code{test\_EnglishAnimations/render/} and now points there. Previous versions stay in the git history of this repository. Documentation is in \code{doc\_EnglishAnimations}. Rendered output (\code{media/}) is never versioned.
 
-\section{Platforms}
-None: Python 3.12 and \code{uv} on any desktop OS. No platform repo exists or is justified (videos are rendered offline, there is no public application).
+\section*{Proposal for the author (not done)}
+The only logic worth embedding is the layout geometry of the Fibonacci squares and arcs (\code{\_layout}, \code{\_arc}, about 30 lines). If a C++ renderer on the Vulkan canvas engines of this workspace is ever wanted, that geometry would be the first essential code, ported with the Python scene as oracle (\code{test\_EnglishAnimations/educationEnglish/scenes/fibonacci.py}). That would be a new project decision, not a refactor.
 
-\section{Proposal (C++ port, not done)}
-Python is the content language of Manim, so the scenes cannot become C++ without leaving Manim. Inventory for a later decision: (1) keep the scenes in Python as content (recommended, they are data-like); (2) if the goal is C++ everywhere, the only reusable logic is the layout of the Fibonacci squares (\code{\_layout}, \code{\_arc}, about 30 lines of geometry) which a C++ renderer on the Vulkan canvas engines of this workspace could draw; that would be a new project, not a port.
+\section*{Platforms and embedding}
+No platform repo exists or is justified. Embedding: not applicable.
 \end{document}
